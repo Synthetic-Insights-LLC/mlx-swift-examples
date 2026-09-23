@@ -971,6 +971,15 @@ public class ArraysCache: BaseKVCache {
             return nil
         }
     }
+
+    /// Advance the cache after consuming `N` tokens (mlx-swift-lm ArraysCache.advance).
+    /// Decrements left-padding and bumps `offset` so hybrid layers stay aligned.
+    public func advance(_ N: Int) {
+        offset += N
+        if let currentLeftPadding = leftPadding {
+            leftPadding = currentLeftPadding - N
+        }
+    }
 }
 
 /// Simple cache for Mamba-style state space models
